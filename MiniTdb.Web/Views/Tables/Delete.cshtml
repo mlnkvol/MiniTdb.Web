@@ -1,0 +1,11 @@
+﻿@model MiniTdb.Web.Models.Table
+@{
+    ViewData["Title"] = "Видалити таблицю";
+}
+<h2>Видалити таблицю @Model.Schema.TableName?</h2>
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="name" value="@Model.Schema.TableName" />
+    <button class="btn btn-danger">Так, видалити</button>
+    <a class="btn btn-secondary" asp-action="Index">Скасувати</a>
+</form>

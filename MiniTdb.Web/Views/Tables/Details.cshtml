@@ -1,0 +1,38 @@
+﻿@model MiniTdb.Web.Models.Table
+@{
+    ViewData["Title"] = "Схема таблиці";
+}
+<h2>Схема: @Model.Schema.TableName</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Поле</th>
+            <th>Тип</th>
+            <th>Обов'язкове</th>
+            <th>MaxLength</th>
+            <th>Allowed (Enum)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Schema.Columns)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.Type</td>
+                <td>@(c.IsRequired ? "так" : "ні")</td>
+                <td>@c.MaxLength</td>
+                <td>@string.Join(", ", c.AllowedValues ?? new List<string>())</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p class="mt-3">
+    <a class="btn btn-outline-primary"
+       asp-controller="Rows" asp-action="Index" asp-route-table="@Model.Schema.TableName">Рядки</a>
+    <a class="btn btn-warning"
+       asp-controller="Tables" asp-action="Projection" asp-route-name="@Model.Schema.TableName">Проєкція</a>
+    <a class="btn btn-secondary"
+       asp-controller="Tables" asp-action="Index">Назад</a>
+</p>

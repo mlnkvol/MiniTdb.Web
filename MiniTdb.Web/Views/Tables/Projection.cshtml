@@ -1,0 +1,45 @@
+﻿@model MiniTdb.Web.ViewModels.ProjectionViewModel
+@{
+    ViewData["Title"] = "Проєкція";
+}
+<h2>Проєкція таблиці @Model.TableName</h2>
+
+<form asp-controller="Projection" asp-action="Preview" method="post" class="mb-3">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="TableName" value="@Model.TableName" />
+    <div class="mb-2">
+        <label class="form-label">Оберіть колонки</label><br />
+        @foreach (var c in Model.AllColumns)
+        {
+            <label class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="SelectedColumns" value="@c" />
+                <span class="form-check-label">@c</span>
+            </label>
+        }
+    </div>
+    <button class="btn btn-primary">Попередній перегляд</button>
+</form>
+
+<form asp-controller="Projection" asp-action="SaveAsTable" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="TableName" value="@Model.TableName" />
+    @foreach (var c in Model.AllColumns)
+    {
+        <input type="hidden" name="AllColumns" value="@c" />
+    }
+    <div class="mb-2">
+        <label class="form-label">Назва нової таблиці з проєкції</label>
+        <input class="form-control" name="NewTableName" />
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Колонки для збереження</label><br />
+        @foreach (var c in Model.AllColumns)
+        {
+            <label class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="SelectedColumns" value="@c" />
+                <span class="form-check-label">@c</span>
+            </label>
+        }
+    </div>
+    <button class="btn btn-success">Створити таблицю з проєкції</button>
+</form>

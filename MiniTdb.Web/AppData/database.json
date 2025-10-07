@@ -1,0 +1,64 @@
+{
+  "Name": "DefaultDb",
+  "Tables": [
+    {
+      "Schema": {
+        "TableName": "Students",
+        "Columns": [
+          {
+            "Name": "Name",
+            "Type": 3,
+            "AllowedValues": [],
+            "IsRequired": true,
+            "MaxLength": 30
+          },
+          {
+            "Name": "ID",
+            "Type": 0,
+            "AllowedValues": [],
+            "IsRequired": false,
+            "MaxLength": null
+          },
+          {
+            "Name": "Group",
+            "Type": 4,
+            "AllowedValues": [
+              "A",
+              "B",
+              "C"
+            ],
+            "IsRequired": false,
+            "MaxLength": null
+          },
+          {
+            "Name": "Email",
+            "Type": 5,
+            "AllowedValues": [],
+            "IsRequired": false,
+            "MaxLength": null
+          }
+        ]
+      },
+      "Rows": [
+        {
+          "Id": "75e78220-5aa8-4067-bf29-820f43defea7",
+          "Cells": {
+            "Name": "Olya",
+            "ID": "1",
+            "Group": "B",
+            "Email": "melnikovaoy15@gmail.com"
+          }
+        },
+        {
+          "Id": "e450f64d-7eee-4ef5-81fb-c90ae8bed3f0",
+          "Cells": {
+            "Name": "Natalia",
+            "ID": "2",
+            "Group": "A",
+            "Email": "nataliahashnikova@gmail.com"
+          }
+        }
+      ]
+    }
+  ]
+}

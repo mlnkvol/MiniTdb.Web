@@ -1,0 +1,75 @@
+﻿@model MiniTdb.Web.ViewModels.AddOrEditRowViewModel
+@using MiniTdb.Web.Models
+@{
+    bool isEdit = Model.RowId.HasValue;
+    ViewData["Title"] = isEdit ? "Редагувати рядок" : "Додати рядок";
+}
+<h2>@ViewData["Title"] (@Model.TableName)</h2>
+
+<form asp-action="@((isEdit) ? "Edit" : "Create")" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="TableName" />
+    @if (isEdit)
+    {
+        <input type="hidden" asp-for="RowId" />
+    }
+
+    @foreach (var c in Model.Columns)
+    {
+        var name = $"Values[{c.Name}]";
+        var currentValue = Model.Values.TryGetValue(c.Name, out var tmpVal) ? tmpVal : "";
+
+        <div class="mb-2">
+            <label class="form-label">@c.Name (@c.Type)</label>
+
+            @* Enumeration (select) *@
+            @if (c.Type == DataType.Enumeration)
+            {
+                <select class="form-select" name="@name">
+                    <option value="">(порожньо)</option>
+                    @foreach (var v in c.AllowedValues)
+                    {
+                        var isSelected = Model.Values.TryGetValue(c.Name, out var cur)
+                        && string.Equals(cur, v, System.StringComparison.OrdinalIgnoreCase);
+
+                        if (isSelected)
+                        {
+                            <option value="@v" selected="selected">@v</option>
+                        }
+                        else
+                        {
+                            <option value="@v">@v</option>
+                        }
+                    }
+                </select>
+            }
+            else
+            {
+                @* Параметри input *@
+                var inputType = "text";
+                if (c.Type == DataType.Email) inputType = "email";
+                if (c.Type == DataType.Integer) inputType = "number";
+                if (c.Type == DataType.Real) inputType = "number";
+
+                string? stepAttr = (c.Type == DataType.Real) ? "any" : null;
+                string? maxLenAttr = (c.Type == DataType.Char) ? "1"
+                : (c.MaxLength.HasValue ? c.MaxLength.Value.ToString() : null);
+
+                <input class="form-control"
+                       name="@name"
+                       type="@inputType"
+                       value="@(currentValue ?? string.Empty)"
+                       @(stepAttr != null ? $"step=\"{stepAttr}\"" : null)
+                       @(maxLenAttr != null ? $"maxlength=\"{maxLenAttr}\"" : null) />
+            }
+
+            @if (c.IsRequired)
+            {
+                <small class="text-muted">Обов'язкове</small>
+            }
+        </div>
+    }
+
+    <button class="btn btn-success" type="submit">@((isEdit) ? "Зберегти" : "Додати")</button>
+    <a class="btn btn-secondary" asp-action="Index" asp-route-table="@Model.TableName">Назад</a>
+</form>

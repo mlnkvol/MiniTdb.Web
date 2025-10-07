@@ -1,0 +1,41 @@
+﻿@model MiniTdb.Web.Models.Database
+@{
+    ViewData["Title"] = "Головна";
+}
+<div class="row">
+    <div class="col-md-3">
+        @await Html.PartialAsync("~/Views/Shared/_DbSidebar.cshtml", Model)
+    </div>
+    <div class="col-md-9">
+        <h2>База: @Model.Name</h2>
+        <p class="text-muted">Файл збереження: <code>AppData/database.json</code></p>
+
+        <div class="mb-3">
+            <a class="btn btn-success" asp-controller="Tables" asp-action="Create">Створити таблицю</a>
+            <a class="btn btn-outline-primary" asp-controller="Tables" asp-action="Index">Список таблиць</a>
+        </div>
+
+        <h4>Останні таблиці</h4>
+        <table class="table table-hover">
+            <thead><tr><th>Таблиця</th><th>Полів</th><th>Рядків</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var t in Model.Tables.OrderByDescending(x => x.Rows.Count).Take(10))
+                {
+                    <tr>
+                        <td>@t.Schema.TableName</td>
+                        <td>@t.Schema.Columns.Count</td>
+                        <td>@t.Rows.Count</td>
+                        <td style="white-space:nowrap">
+                            <a class="btn btn-sm btn-outline-primary"
+                               asp-controller="Rows" asp-action="Index" asp-route-table="@t.Schema.TableName">Відкрити</a>
+                            <a class="btn btn-sm btn-outline-secondary"
+                               asp-controller="Tables" asp-action="Details" asp-route-name="@t.Schema.TableName">Схема</a>
+                            <a class="btn btn-sm btn-warning"
+                               asp-controller="Tables" asp-action="Projection" asp-route-name="@t.Schema.TableName">Проєкція</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

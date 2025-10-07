@@ -1,0 +1,96 @@
+﻿@model MiniTdb.Web.ViewModels.CreateTableViewModel
+@using MiniTdb.Web.Models
+@{
+    ViewData["Title"] = "Створити таблицю";
+}
+<h2>Створити таблицю</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label class="form-label">Назва таблиці</label>
+        <input asp-for="TableName" class="form-control" />
+        <span asp-validation-for="TableName" class="text-danger"></span>
+    </div>
+
+    <h4>Поля</h4>
+    <div id="cols">
+        @for (int i = 0; i < Model.Columns.Count; i++)
+        {
+            <div class="border rounded p-2 mb-2">
+                <div class="row g-2">
+                    <div class="col-md-3">
+                        <label class="form-label">Назва</label>
+                        <input asp-for="Columns[@i].Name" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Тип</label>
+                        <select asp-for="Columns[@i].Type" class="form-select">
+                            @foreach (var t in Enum.GetValues(typeof(DataType)))
+                            {
+                                <option value="@t">@t</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Обов'язкове?</label><br />
+                        <input asp-for="Columns[@i].IsRequired" type="checkbox" class="form-check-input" />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">MaxLength</label>
+                        <input asp-for="Columns[@i].MaxLength" class="form-control" placeholder="для String" />
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Enumeration значення (; через крапку з комою)</label>
+                        <input asp-for="Columns[@i].EnumCsv" class="form-control" placeholder="наприклад: New;InProgress;Done" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <button type="button" class="btn btn-outline-secondary" onclick="addCol()">+ Додати поле</button>
+    <button class="btn btn-success" type="submit">Створити</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+                        function addCol() {
+          const idx = document.querySelectorAll('#cols .border').length;
+          const container = document.getElementById('cols');
+          const html = `
+        <div class="border rounded p-2 mb-2">
+          <div class="row g-2">
+            <div class="col-md-3">
+              <label class="form-label">Назва</label>
+              <input name="Columns[${idx}].Name" class="form-control" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Тип</label>
+              <select name="Columns[${idx}].Type" class="form-select">
+                <option>Integer</option><option>Real</option><option>Char</option>
+                <option>String</option><option>Enumeration</option><option>Email</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Обов'язкове?</label><br/>
+              <input type="hidden" name="Columns[${idx}].IsRequired" value="false" />
+              <input type="checkbox" class="form-check-input"
+                     name="Columns[${idx}].IsRequired" value="true" />
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">MaxLength</label>
+              <input name="Columns[${idx}].MaxLength" class="form-control" placeholder="для String" />
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Enumeration значення</label>
+              <input name="Columns[${idx}].EnumCsv" class="form-control" placeholder="val1;val2;val3" />
+            </div>
+          </div>
+        </div>`;
+          container.insertAdjacentHTML('beforeend', html);
+        }
+
+    </script>
+}

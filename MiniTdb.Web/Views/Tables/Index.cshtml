@@ -1,0 +1,27 @@
+﻿@model IEnumerable<MiniTdb.Web.Models.Table>
+@{
+    ViewData["Title"] = "Таблиці";
+}
+<h2>Список таблиць</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Назва</th><th>К-сть полів</th><th>К-сть рядків</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Schema.TableName</td>
+                <td>@t.Schema.Columns.Count</td>
+                <td>@t.Rows.Count</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-name="@t.Schema.TableName">Схема</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-controller="Rows" asp-action="Index" asp-route-table="@t.Schema.TableName">Рядки</a>
+                    <a class="btn btn-sm btn-warning" asp-action="Projection" asp-route-name="@t.Schema.TableName">Проєкція</a>
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-name="@t.Schema.TableName">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
